@@ -6,6 +6,37 @@ Tests operator precedence, mathematical rules, and edge cases.
 
 from polynomial import Add, Div, Int, Mul, Sub, X
 
+class Sub:
+    def __init__(self, p1, p2):
+        self.p1 = p1
+        self.p2 = p2
+    
+    def __repr__(self):
+        # TODO: Implement string representation for subtraction
+        # Should handle parentheses similar to Mul class
+        # Hint: Look at how Mul class handles parentheses
+        left = self.p1
+        right = self.p2
+        if isinstance(self.p2, (Add)) or isinstance(self.p2, (Sub)):
+            right = "( " + {right} + ")"
+        pass
+
+    def evaluate(self, x_value):
+        # TODO: Implement evaluation for multiplication
+        # Should evaluate both operands and return their product
+
+        pass
+
+class Div:
+    def __init__(self, p1, p2):
+        self.p1 = p1
+        self.p2 = p2
+    
+    def __repr__(self):
+        # TODO: Implement string representation for division
+        # Should handle parentheses similar to Mul class
+        # Hint: Look at how Mul class handles parentheses
+        pass
 
 def test_basic_operations():
     """Test basic arithmetic operations"""
