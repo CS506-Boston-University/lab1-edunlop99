@@ -96,13 +96,13 @@ class Sub:
         left = repr(self.p1)
         right = repr(self.p2)
         if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
-            right = "( " + {right} + " )"
+            right = f"({right})"
         if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
-            left = "( " + {left} + " )" 
+            left = f"({left})" 
         return f"{left} - {right}"
 
     def evaluate(self, x_value):
-        #  : Implement evaluation for multiplication
+        #  : Implement evaluation for subtraction
         # Should evaluate both operands and return their product
         left = self.p1.evaluate(x_value).i
         right = self.p2.evaluate(x_value).i
