@@ -88,7 +88,7 @@ class Sub:
     def __init__(self, p1, p2):
         self.p1 = p1
         self.p2 = p2
-    
+
     def __repr__(self):
         #  : Implement string representation for subtraction
         # Should handle parentheses similar to Mul class
@@ -98,7 +98,7 @@ class Sub:
         if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
             right = f"({right})"
         if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
-            left = f"({left})" 
+            left = f"({left})"
         return f"{left} - {right}"
 
     def evaluate(self, x_value):
@@ -129,8 +129,8 @@ class Div:
         if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
             right = f"({right})"
         if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
-            left = f"({left})"  
-        return f"{left} / {right}"   
+            left = f"({left})"
+        return f"{left} / {right}"
 
     def evaluate(self, x_value):
         #  : Implement evaluation for division

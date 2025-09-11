@@ -6,6 +6,7 @@ Tests operator precedence, mathematical rules, and edge cases.
 
 from polynomial import Add, Div, Int, Mul, Sub, X
 
+
 def test_basic_operations():
     """Test basic arithmetic operations"""
     print("=== Testing Basic Operations ===")
