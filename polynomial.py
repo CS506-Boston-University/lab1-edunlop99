@@ -127,9 +127,9 @@ class Div:
         left = repr(self.p1)
         right = repr(self.p2)
         if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
-            right = "( " + {right} + " )"
+            right = f"({right})"
         if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
-            left = "( " + {left} + " )" 
+            left = f"({left})"  
         return f"{left} / {right}"   
 
     def evaluate(self, x_value):
