@@ -8,12 +8,12 @@ class X:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for variable X
         # Should return an Int object with the given x_value
-        pass
+        return self
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
         # X cannot be simplified further, so return self
-        pass
+        return Int(x_value)
 
 
 class Int:
@@ -26,7 +26,7 @@ class Int:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for integer constant
         # Should return an Int object with the stored integer value
-        pass
+        return self
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -45,7 +45,9 @@ class Add:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for addition
         # Should evaluate both operands and return their sum
-        pass
+        left = self.p1.evaluate(x_value).i
+        right = self.p2.evaluate(x_value).i
+        return Int(left + right)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -71,7 +73,9 @@ class Mul:
     def evaluate(self, x_value):
         # TODO: Implement evaluation for multiplication
         # Should evaluate both operands and return their product
-        pass
+        left = self.p1.evaluate(x_value).i
+        right = self.p2.evaluate(x_value).i
+        return Int(left * right)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -84,17 +88,25 @@ class Sub:
     def __init__(self, p1, p2):
         self.p1 = p1
         self.p2 = p2
-
+    
     def __repr__(self):
         # TODO: Implement string representation for subtraction
         # Should handle parentheses similar to Mul class
         # Hint: Look at how Mul class handles parentheses
-        pass
+        left = repr(self.p1)
+        right = repr(self.p2)
+        if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
+            right = "( " + {right} + " )"
+        if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
+            left = "( " + {left} + " )" 
+        return f"{left} - {right}"
 
     def evaluate(self, x_value):
-        # TODO: Implement evaluation for subtraction
-        # Should return the difference of the two operands
-        pass
+        # TODO: Implement evaluation for multiplication
+        # Should evaluate both operands and return their product
+        left = self.p1.evaluate(x_value).i
+        right = self.p2.evaluate(x_value).i
+        return Int(left - right)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
@@ -112,12 +124,20 @@ class Div:
         # TODO: Implement string representation for division
         # Should handle parentheses similar to Mul class
         # Hint: Look at how Mul class handles parentheses
-        pass
+        left = repr(self.p1)
+        right = repr(self.p2)
+        if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
+            right = "( " + {right} + " )"
+        if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
+            left = "( " + {left} + " )" 
+        return f"{left} / {right}"   
 
     def evaluate(self, x_value):
         # TODO: Implement evaluation for division
         # Should return the quotient of the two operands (use integer division //)
-        pass
+        left = self.p1.evaluate(x_value).i
+        right = self.p2.evaluate(x_value).i
+        return Int(left / right)
 
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
