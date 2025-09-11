@@ -8,12 +8,12 @@ class X:
     def evaluate(self, x_value):
         # Implement evaluation for variable X
         # Should return an Int object with the given x_value
-        return self
+        return Int(x_value)
 
     def simplify(self):
         # (Optional Exercise): Implement simplification
         # X cannot be simplified further, so return self
-        pass
+        return self
 
 
 class Int:
@@ -31,7 +31,7 @@ class Int:
     def simplify(self):
         # (Optional Exercise): Implement simplification
         # Integer constants cannot be simplified further, so return self
-        pass
+        return self
 
 
 class Add:
@@ -96,9 +96,9 @@ class Sub:
         left = repr(self.p1)
         right = repr(self.p2)
         if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
-            right = f"({right})"
+            right = f"( {right} )"
         if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
-            left = f"({left})"
+            left = f"( {left} )"
         return f"{left} - {right}"
 
     def evaluate(self, x_value):
@@ -127,9 +127,9 @@ class Div:
         left = repr(self.p1)
         right = repr(self.p2)
         if isinstance(self.p2, Add) or isinstance(self.p2, Sub):
-            right = f"({right})"
+            right = f"( {right} )"
         if isinstance(self.p1, Add) or isinstance(self.p1, Sub):
-            left = f"({left})"
+            left = f"( {left} )"
         return f"{left} / {right}"
 
     def evaluate(self, x_value):
@@ -137,7 +137,7 @@ class Div:
         # Should return the quotient of the two operands (use integer division //)
         left = self.p1.evaluate(x_value).i
         right = self.p2.evaluate(x_value).i
-        return Int(left / right)
+        return Int(left // right)
 
     def simplify(self):
         #   (Optional Exercise): Implement simplification
