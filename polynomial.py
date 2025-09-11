@@ -13,7 +13,7 @@ class X:
     def simplify(self):
         # TODO (Optional Exercise): Implement simplification
         # X cannot be simplified further, so return self
-        return Int(x_value)
+        pass
 
 
 class Int:
